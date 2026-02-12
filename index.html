@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Knew you would say yes!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="yes_style.css">
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Romantic Instrumental -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b2f44d3d6.mp3?filename=romantic-background-11266.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <h1 class="header_text">Knew you would say yes! 🌻💛</h1>
+
+        <div class="gif_container">
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3c3l5ODh3ZGN6NHhhaDE2Mjg1ZjkwOXczdDFxbWM3dTBtaW9zaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9XY4f3FgFTT4QlaYqa/giphy.gif" 
+                 alt="Happy GIF">
+        </div>
+
+        <p class="sub_text">
+            I was nervous… but not THAT nervous 😌💛
+        </p>
+
+        <button class="music_btn" onclick="playMusic()">Play Our Song 🎻</button>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts"></div>
+
+    <script>
+        function playMusic() {
+            document.getElementById("bgMusic").play();
+        }
+
+        // Sunflower Confetti
+        function sunflowerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 },
+                shapes: ['circle'],
+                colors: ['#FFC72C', '#FFD84D', '#FFB703', '#F4A300', '#FFDF6C']
+            });
+        }
+
+        window.onload = function() {
+            sunflowerConfetti();
+            setInterval(sunflowerConfetti, 4000);
+        };
+
+        // Floating Hearts
+        const heartsContainer = document.querySelector('.hearts');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = "💛";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
